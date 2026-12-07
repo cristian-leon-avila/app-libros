@@ -1,0 +1,28 @@
+@if (libros().length > 0) {
+  <ul class="divide-y divide-stone-200 rounded-xl border border-stone-200 bg-white">
+    @for (libro of libros(); track libro.id) {
+      <li class="flex flex-wrap items-center justify-between gap-3 px-5 py-4">
+        <div class="min-w-0 wrap-anywhere">
+          <h2>
+            <button
+              type="button"
+              class="cursor-pointer text-left font-semibold text-stone-900 underline decoration-stone-400 underline-offset-4 hover:text-emerald-800 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-emerald-700"
+              [attr.aria-label]="'Editar ' + libro.titulo"
+              (click)="editar(libro)"
+            >
+              {{ libro.titulo }}
+            </button>
+          </h2>
+          <p class="mt-1 text-sm text-stone-600">{{ libro.autor }}</p>
+        </div>
+        <span class="rounded-full bg-emerald-50 px-3 py-1 text-sm font-medium text-emerald-900">
+          {{ etiquetasEstado[libro.estado] }}
+        </span>
+      </li>
+    }
+  </ul>
+} @else {
+  <p class="rounded-xl border border-dashed border-stone-300 px-5 py-6 text-stone-600">
+    Tu lista de libros está vacía.
+  </p>
+}

@@ -1,0 +1,13 @@
+<main class="min-h-screen bg-stone-50 px-4 py-10 text-stone-900 sm:px-6 sm:py-16">
+  <div class="mx-auto max-w-5xl">
+    <h1 class="mb-6 font-serif text-4xl font-semibold tracking-tight sm:text-5xl">Mis libros</h1>
+    <div class="grid items-start gap-6 md:grid-cols-[minmax(0,18rem)_minmax(0,1fr)]">
+      <app-formulario-libro
+        [libro]="libroEnEdicion()"
+        (libroGuardado)="guardarLibro($event)"
+        (edicionCancelada)="libroEnEdicion.set(null)"
+      />
+      <app-lista-libros [libros]="libros()" (edicionSolicitada)="libroEnEdicion.set($event)" />
+    </div>
+  </div>
+</main>
